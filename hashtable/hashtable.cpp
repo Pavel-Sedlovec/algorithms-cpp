@@ -1,4 +1,5 @@
 #include "hashtable.hpp"
+#include <stdexcept>
 
 void HashTable::insert(int key, int T){
     int hash = std::abs(key) % SIZE;
@@ -8,15 +9,18 @@ void HashTable::insert(int key, int T){
     }
 }
 
-// int HashTable::search(int key){
-//     return arr[key];
-// }
+int HashTable::search(int key){
+    int hash = std::abs(key) % SIZE;
+    Node* node = arr[hash];
 
-// int HashTable::del(int key){
-//     int T = arr[key];
-//     arr[key] = 0;
-//     return T;
-// }
+    while(node != nullptr){
+        if(node->key == key){
+            return node->T;
+        }
+        node = node->next;
+    }
+    throw std::out_of_range("Key not found");
+}
 
 bool HashTable::check_element(Node* node, int key){
     while(node != nullptr){

@@ -28,7 +28,7 @@ public:
 
     void insert(int, int);
     int search(int);
-    int del(int);
+    bool del(int);
 
     ~HashTable(){
         for(int i = 0; i < SIZE; i++){
