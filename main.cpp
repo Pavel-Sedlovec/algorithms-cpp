@@ -1,17 +1,30 @@
 #include <iostream>
+#include <cassert>
 #include "hashtable/hashtable.hpp"
 
-int main(){
-    std::cout << "wfwf" << "\n";
-    HashTable ht;
-    ht.insert(1000, 100);
-    ht.insert(10000, 200); 
-    ht.insert(100000, 300);
-    std::cout << ht.search(1000) << "\n";
-    //std::cout << ht.search(130) << "\n";
 
-    std::cout << ht.del(1000) << "\n";
-    std::cout << ht.del(10000) << "\n";
-    std::cout << ht.del(100000) << "\n";
+void test_rehash() {
+    HashTable ht(4);
+
+    std::cout << "Initial capacity: " << ht.get_capacity() << ", count: " << ht.get_count() << std::endl;
+
+    ht.insert(10, 100);
+    ht.insert(20, 200);
+    ht.insert(30, 300);
+
+    std::cout << "Before rehash - capacity: " << ht.get_capacity() << ", count: " << ht.get_count() << std::endl;
+
+    ht.insert(40, 400);
+
+    std::cout << "After rehash  - capacity: " << ht.get_capacity() << ", count: " << ht.get_count() << std::endl;
+
+    std::cout << "Key 10: " << ht.search(10) << std::endl;
+    std::cout << "Key 20: " << ht.search(20) << std::endl;
+    std::cout << "Key 30: " << ht.search(30) << std::endl;
+    std::cout << "Key 40: " << ht.search(40) << std::endl;
+}
+
+int main(){
+    test_rehash();
     return 0;
 }
