@@ -1,5 +1,5 @@
-#ifndef HASHTABLE_H
-#define HASHTABLE_H
+#ifndef HASHTABLE_CHAIN_H
+#define HASHTABLE_CHAIN_H
 
 #include <cmath>
 
@@ -13,7 +13,7 @@ public:
 };
 
 
-class HashTable {
+class hashtable_chain {
 private:
     int capacity;
     Node** arr;
@@ -25,7 +25,7 @@ private:
     void rehash(int new_capacity);
 
 public:
-    HashTable(int _capasity = 101): capacity(_capasity), count(0){
+    hashtable_chain(int _capacity = 101): capacity(_capacity), count(0){
         arr = new Node*[capacity];
         for(int i = 0; i < capacity; i++){
             arr[i] = nullptr;
@@ -39,7 +39,7 @@ public:
     int search(int);
     bool del(int);
 
-    ~HashTable(){
+    ~hashtable_chain(){
         clearing_memory();
     }
 };

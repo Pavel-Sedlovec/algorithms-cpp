@@ -1,10 +1,10 @@
 #include <iostream>
 #include <cassert>
-#include "hashtable/hashtable.hpp"
+#include "hashtable/hashtable_chain/hashtable_chain.hpp"
 
 
 void test_rehash() {
-    HashTable ht(4);
+    hashtable_chain ht(4);
 
     std::cout << "Initial capacity: " << ht.get_capacity() << ", count: " << ht.get_count() << std::endl;
 

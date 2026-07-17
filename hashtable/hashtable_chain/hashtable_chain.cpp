@@ -1,7 +1,7 @@
-#include "hashtable.hpp"
+#include "hashtable_chain.hpp"
 #include <stdexcept>
 
-void HashTable::insert(int key, int T){
+void hashtable_chain::insert(int key, int T){
     if(check_rehash()){
         rehash(2*capacity);
     }
@@ -14,7 +14,7 @@ void HashTable::insert(int key, int T){
     }
 }
 
-int HashTable::search(int key){
+int hashtable_chain::search(int key){
     int hash = std::abs(key) % capacity;
     Node* node = arr[hash];
 
@@ -27,7 +27,7 @@ int HashTable::search(int key){
     throw std::out_of_range("Key not found");
 }
 
-bool HashTable::del(int key){
+bool hashtable_chain::del(int key){
     int hash = std::abs(key) % capacity;
     Node* node = arr[hash];
 
@@ -51,7 +51,7 @@ bool HashTable::del(int key){
     return false;
 }
 
-bool HashTable::check_element(Node* node, int key){
+bool hashtable_chain::check_element(Node* node, int key){
     while(node != nullptr){
         if(node->key == key){
             return true;
@@ -61,13 +61,13 @@ bool HashTable::check_element(Node* node, int key){
     return false;
 }
 
-bool HashTable::check_rehash(){
+bool hashtable_chain::check_rehash(){
     if((static_cast<double>(count) / capacity) >= 0.75)
         return true;
     return false;
 }
 
-void HashTable::rehash(int new_capacity){
+void hashtable_chain::rehash(int new_capacity){
     Node** temp_arr = new Node*[new_capacity]();
     for(int i = 0; i < capacity; i++){
         Node* node = arr[i];
@@ -88,7 +88,7 @@ void HashTable::rehash(int new_capacity){
 
 }
 
-void HashTable::clearing_memory(){
+void hashtable_chain::clearing_memory(){
     for(int i = 0; i < capacity; i++){
             Node* current = arr[i];
             while(current != nullptr){               
