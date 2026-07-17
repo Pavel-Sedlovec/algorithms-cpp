@@ -15,31 +15,41 @@ public:
 
 class HashTable {
 private:
-    static const int SIZE = 100;
-    Node* arr[SIZE];
+    int capacity;
+    Node** arr;
+    int count;
+    
+    void clearing_memory(Node** table);
+
 public:
-    HashTable(){
-        for(int i = 0; i < SIZE; i++){
+    HashTable(int _capasity = 101): capacity(_capasity), count(0){
+        arr = new Node*[capacity];
+        for(int i = 0; i < capacity; i++){
             arr[i] = nullptr;
         }
     }
 
+    int get_capacity() const { return capacity; }
+    int get_count() const { return count; }
+
     bool check_element(Node* node, int key);
+    bool check_rehash();
+    void rehash(int new_capacity);
 
     void insert(int, int);
     int search(int);
     bool del(int);
 
     ~HashTable(){
-        for(int i = 0; i < SIZE; i++){
+        for(int i = 0; i < capacity; i++){
             Node* current = arr[i];
             while(current != nullptr){               
                 Node* nextNode = current->next;
                 delete current;
                 current = nextNode;
             }
-            arr[i] = nullptr;
         }
+        delete[] arr;
     }
 };
 

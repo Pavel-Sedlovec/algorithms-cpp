@@ -2,15 +2,20 @@
 #include <stdexcept>
 
 void HashTable::insert(int key, int T){
-    int hash = std::abs(key) % SIZE;
+    if(check_rehash()){
+        rehash(2*capacity);
+    }
+
+    int hash = std::abs(key) % capacity;
     if(!check_element(arr[hash], key)){
         Node* temp = arr[hash];
         arr[hash] = new Node(T,key,temp);
+        count++;
     }
 }
 
 int HashTable::search(int key){
-    int hash = std::abs(key) % SIZE;
+    int hash = std::abs(key) % capacity;
     Node* node = arr[hash];
 
     while(node != nullptr){
@@ -23,7 +28,7 @@ int HashTable::search(int key){
 }
 
 bool HashTable::del(int key){
-    int hash = std::abs(key) % SIZE;
+    int hash = std::abs(key) % capacity;
     Node* node = arr[hash];
 
     if(node == nullptr) return false;
@@ -54,4 +59,35 @@ bool HashTable::check_element(Node* node, int key){
         node = node->next;
     }
     return false;
+}
+
+bool HashTable::check_rehash(){
+    if((static_cast<double>(count) / capacity) >= 0.75)
+        return true;
+    return false;
+}
+
+void HashTable::rehash(int new_capacity){
+    Node** temp_arr = new Node*[new_capacity]();
+    for(int i = 0; i < capacity; i++){
+        Node* node = arr[i];
+        while (node != nullptr)
+        {
+            Node* next_node = node->next;
+            int hash = std::abs(node->key) % new_capacity;
+            Node* temp_node = temp_arr[hash];
+            temp_arr[hash] = node;
+            temp_arr[hash]->next = temp_node;
+
+            node = next_node;
+        }        
+    }
+    delete[] arr;
+    arr = temp_arr;
+    capacity = new_capacity;
+
+}
+
+void HashTable::clearing_memory(Node** table){
+    
 }
