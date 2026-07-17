@@ -88,6 +88,14 @@ void HashTable::rehash(int new_capacity){
 
 }
 
-void HashTable::clearing_memory(Node** table){
-    
+void HashTable::clearing_memory(){
+    for(int i = 0; i < capacity; i++){
+            Node* current = arr[i];
+            while(current != nullptr){               
+                Node* nextNode = current->next;
+                delete current;
+                current = nextNode;
+            }
+    }
+    delete[] arr;
 }

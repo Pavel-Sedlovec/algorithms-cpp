@@ -19,7 +19,10 @@ private:
     Node** arr;
     int count;
     
-    void clearing_memory(Node** table);
+    void clearing_memory();
+    bool check_element(Node* node, int key);
+    bool check_rehash();
+    void rehash(int new_capacity);
 
 public:
     HashTable(int _capasity = 101): capacity(_capasity), count(0){
@@ -32,24 +35,12 @@ public:
     int get_capacity() const { return capacity; }
     int get_count() const { return count; }
 
-    bool check_element(Node* node, int key);
-    bool check_rehash();
-    void rehash(int new_capacity);
-
     void insert(int, int);
     int search(int);
     bool del(int);
 
     ~HashTable(){
-        for(int i = 0; i < capacity; i++){
-            Node* current = arr[i];
-            while(current != nullptr){               
-                Node* nextNode = current->next;
-                delete current;
-                current = nextNode;
-            }
-        }
-        delete[] arr;
+        clearing_memory();
     }
 };
 
