@@ -28,6 +28,9 @@ private:
     Slot* arr;
     int count;
 
+    int base_hashfunc(int key);
+    int linear_hashfunc(int key, int i);    
+
     void clearing_memory();
 
 public:
