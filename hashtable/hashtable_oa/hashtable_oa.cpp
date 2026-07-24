@@ -114,3 +114,11 @@ void hashtable_oa::rehash(int new_capacity){
     delete[] arr;
     arr = new_arr;  
 }
+
+
+void hashtable_oa::clearing_memory() {
+    delete[] arr;
+    arr = nullptr;
+    capacity = 0;
+    count = 0;
+}
