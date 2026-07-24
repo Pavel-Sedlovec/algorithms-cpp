@@ -11,31 +11,39 @@ int hashtable_oa::linear_hashfunc(int key, int i){
 }
 
 
-void hashtable_oa::insert(int key, int T){
-    for (size_t i = 0; i < capacity; i++)
-    {
+void hashtable_oa::insert(int key, int T) {
+    int first_deleted_index = -1;
+
+    for (size_t i = 0; i < capacity; i++) {
         int hash = linear_hashfunc(key, i);
 
-        if(arr[hash].is_occupied() && arr[hash].key == key){
+        if (arr[hash].is_occupied() && arr[hash].key == key) {
             arr[hash].val = T;
             return;
         }
 
-        if(arr[hash].is_empty()){
-            arr[hash].key = key;
-            arr[hash].val = T;
-            arr[hash].state = State::OCCUPIED;
+        if (arr[hash].state == State::DELETED && first_deleted_index == -1) {
+            first_deleted_index = hash;
+        }
+
+        if (arr[hash].is_empty()) {
+            int target_index = (first_deleted_index != -1) ? first_deleted_index : hash;
+
+            arr[target_index].key = key;
+            arr[target_index].val = T;
+            arr[target_index].state = State::OCCUPIED;
+            count++;
             return;
-        }        
+        }
     }
+
+    if (first_deleted_index != -1) {
+        arr[first_deleted_index].key = key;
+        arr[first_deleted_index].val = T;
+        arr[first_deleted_index].state = State::OCCUPIED;
+        count++;
+        return;
+    }
+
     throw std::overflow_error("Hash table is full");
-    
-}
-
-int hashtable_oa::search(int key){
-
-}
-
-bool hashtable_oa::del(int key){
-
 }
