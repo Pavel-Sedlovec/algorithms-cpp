@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cassert>
 #include "hashtable/hashtable_chain/hashtable_chain.hpp"
+#include "hashtable/hashtable_oa/hashtable_oa.hpp"
 
 
 void test_rehash() {
