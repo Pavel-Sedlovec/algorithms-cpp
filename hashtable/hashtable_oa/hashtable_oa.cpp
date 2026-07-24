@@ -47,3 +47,39 @@ void hashtable_oa::insert(int key, int T) {
 
     throw std::overflow_error("Hash table is full");
 }
+
+int hashtable_oa::search(int key){
+    for (size_t i = 0; i < capacity; i++)
+    {
+        int hash = linear_hashfunc(key, i);
+
+        if(arr[hash].is_empty()){
+            throw std::out_of_range("Key not found");
+        }  
+
+        if(arr[hash].is_occupied() && arr[hash].key == key){
+            return arr[hash].val;
+        }              
+    }
+    throw std::out_of_range("Key not found");
+}
+
+bool hashtable_oa::del(int key){
+    for (size_t i = 0; i < capacity; i++)
+    {
+        int hash = linear_hashfunc(key, i);
+
+        if(arr[hash].is_empty()){
+            return false;
+        }  
+
+        if(arr[hash].is_occupied() && arr[hash].key == key){
+            arr[hash].key = 0;
+            arr[hash].val = 0;
+            arr[hash].state = State::DELETED;
+            count--;
+            return true;
+        }              
+    }
+    return false;
+}
