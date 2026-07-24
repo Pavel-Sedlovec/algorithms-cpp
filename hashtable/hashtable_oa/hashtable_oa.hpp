@@ -29,7 +29,10 @@ private:
     int count;
 
     int base_hashfunc(int key);
-    int linear_hashfunc(int key, int i);    
+    int linear_hashfunc(int key, int i);   
+    
+    bool check_rehash();
+    void rehash(int new_capacity);
 
     void clearing_memory();
 

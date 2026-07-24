@@ -83,3 +83,34 @@ bool hashtable_oa::del(int key){
     }
     return false;
 }
+
+bool hashtable_oa::check_rehash(){
+    if((static_cast<double>(count) / capacity) >= 0.50)
+        return true;
+    return false;
+}
+
+void hashtable_oa::rehash(int new_capacity){
+    Slot* new_arr = new Slot[new_capacity]();
+    int temp_capacity = capacity;
+    capacity = new_capacity;
+    for (size_t i = 0; i < temp_capacity; i++)
+    {
+        if(arr[i].is_occupied()){        
+            for (size_t j = 0; j < capacity; j++)
+            {
+                int hash = linear_hashfunc(arr[i].key,j);
+                if (new_arr[hash].is_empty()) {
+
+                    new_arr[hash].key = std::move(arr[i].key);
+                    new_arr[hash].val = std::move(arr[i].val);
+                    new_arr[hash].state = State::OCCUPIED;
+                    break;
+                }
+            }
+            
+        }
+    }
+    delete[] arr;
+    arr = new_arr;  
+}
