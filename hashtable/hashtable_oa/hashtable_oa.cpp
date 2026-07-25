@@ -12,6 +12,11 @@ int hashtable_oa::linear_hashfunc(int key, int i){
 
 
 void hashtable_oa::insert(int key, int T) {
+    
+    if(check_rehash()){
+        rehash(2*capacity);
+    }
+
     int first_deleted_index = -1;
 
     for (size_t i = 0; i < capacity; i++) {
