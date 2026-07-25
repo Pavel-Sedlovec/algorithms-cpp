@@ -26,7 +26,7 @@ void test_hashtable_chain() {
 }
 
 void test_hashtable_oa() {
-    hashtable_oa ht(4);
+    hashtable_oa<int, int> ht(4);
 
     std::cout << "Initial capacity: " << ht.get_capacity() << ", count: " << ht.get_count() << std::endl;
 
@@ -49,5 +49,6 @@ void test_hashtable_oa() {
 }
 
 int main(){
+    test_hashtable_oa();
     return 0;
 }
