@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cmath>
 #include <functional>
+#include <utility>
 
 template<
     typename Key,
@@ -104,6 +105,31 @@ public:
         {
             this->arr[i] = other.arr[i];
         }
+        return *this;
+    }
+
+    hashtable_oa(hashtable_oa&& other) noexcept{
+        capacity = other.capacity;
+        count = other.count;
+        hasher = std::move(other.hasher);
+        arr = other.arr;
+        other.arr = nullptr;
+        other.capacity = 0;
+        other.count = 0;
+    }
+
+    hashtable_oa& operator=(hashtable_oa&& other) noexcept{
+        if(&other == this){
+            return *this;
+        }
+        this->clearing_memory();
+        this->capacity = other.capacity;
+        this->count = other.count;
+        this->hasher = std::move(other.hasher);
+        this->arr = other.arr;
+        other.arr = nullptr;
+        other.capacity = 0;
+        other.count = 0;
         return *this;
     }
 
