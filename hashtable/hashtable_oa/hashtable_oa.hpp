@@ -81,6 +81,32 @@ public:
         arr = new Slot[capacity]();
     }
 
+    hashtable_oa(const hashtable_oa& other)
+     : capacity(other.capacity), count(other.count), hasher(other.hasher){
+        arr = new Slot[capacity]();
+        for (size_t i = 0; i < capacity; i++)
+        {
+            arr[i] = other.arr[i];
+        }
+        
+    }
+
+    hashtable_oa& operator=(const hashtable_oa& other){
+        if(&other == this){
+            return *this;
+        }
+        this->clearing_memory();
+        this->capacity = other.capacity;
+        this->count = other.count;
+        this->hasher = other.hasher;
+        this->arr = new Slot[capacity]();
+        for (size_t i = 0; i < capacity; i++)
+        {
+            this->arr[i] = other.arr[i];
+        }
+        return *this;
+    }
+
     ~hashtable_oa() {
         clearing_memory();
     }
