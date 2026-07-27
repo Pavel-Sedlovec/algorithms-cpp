@@ -46,6 +46,8 @@ void test_hashtable_oa() {
     ht.del(20);
     ht.insert(50, 500);
     std::cout << "Key 50: " << ht.search(50) << std::endl;
+
+    hashtable_oa<int, int> ht_copy(ht);
 }
 
 int main(){
