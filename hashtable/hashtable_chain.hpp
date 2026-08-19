@@ -31,6 +31,27 @@ public:
         }
     }
 
+    hashtable_chain(const hashtable_chain& other)
+    :capacity(other.capacity), count(other.count), hasher(other.hasher){
+        this->arr = new Node*[capacity]();
+        for (size_t i = 0; i < capacity; i++)
+        {
+            Node* current = other.arr[i];
+            Node* tail = arr[i];
+            while(current != nullptr){
+                if(tail == nullptr){
+                    tail = current;
+                }
+                else{
+                    tail->next = current;
+                }
+            }
+        }
+        
+
+
+    }
+
     int get_capacity() const { return capacity; }
     int get_count() const { return count; }
 
