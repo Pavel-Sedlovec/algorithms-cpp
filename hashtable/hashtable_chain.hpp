@@ -6,10 +6,16 @@
 
 class Node {
 public:
-    Node(int _T, int _key, Node* _next) : T(_T), key(_key), next(_next) {}
     Node* next = nullptr;
     int key;
     int T;
+
+    Node(int _T, int _key, Node* _next) 
+        : T(_T), key(_key), next(_next) {}
+
+    Node(const Node& other)
+        : T(other.T), key(other.key), next(nullptr){}
+
 };
 
 class hashtable_chain {
@@ -32,25 +38,18 @@ public:
     }
 
     hashtable_chain(const hashtable_chain& other)
-    :capacity(other.capacity), count(other.count), hasher(other.hasher){
-        this->arr = new Node*[capacity]();
-        for (size_t i = 0; i < capacity; i++)
-        {
-            Node* current = other.arr[i];
-            Node* tail = arr[i];
-            while(current != nullptr){
-                if(tail == nullptr){
-                    tail = current;
-                }
-                else{
-                    tail->next = current;
-                }
-            }
+    : capacity(other.capacity), count(0) {
+    
+    this->arr = new Node*[capacity]();
+
+    for (int i = 0; i < capacity; i++) {
+        Node* curr = other.arr[i];
+        while (curr != nullptr) {
+            this->insert(curr->key, curr->T);
+            curr = curr->next;
         }
-        
-
-
     }
+}
 
     int get_capacity() const { return capacity; }
     int get_count() const { return count; }
