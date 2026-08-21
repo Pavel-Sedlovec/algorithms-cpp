@@ -39,17 +39,35 @@ public:
 
     hashtable_chain(const hashtable_chain& other)
     : capacity(other.capacity), count(0) {
-    
-    this->arr = new Node*[capacity]();
+        this->arr = new Node*[capacity]();
 
-    for (int i = 0; i < capacity; i++) {
-        Node* curr = other.arr[i];
-        while (curr != nullptr) {
-            this->insert(curr->key, curr->T);
-            curr = curr->next;
+        for (int i = 0; i < capacity; i++) {
+            Node* curr = other.arr[i];
+            while (curr != nullptr) {
+                this->insert(curr->key, curr->T);
+                curr = curr->next;
+            }
         }
     }
-}
+
+    hashtable_chain& operator=(const hashtable_chain& other) {
+        if (this != &other) {
+            clearing_memory();
+
+            capacity = other.capacity;
+            count = 0;
+            arr = new Node*[capacity]();
+
+            for (int i = 0; i < capacity; i++) {
+                Node* curr = other.arr[i];
+                while (curr != nullptr) {
+                    this->insert(curr->key, curr->T);
+                    curr = curr->next;
+                }
+            }
+        }
+        return *this;
+    }
 
     int get_capacity() const { return capacity; }
     int get_count() const { return count; }
@@ -98,6 +116,7 @@ inline bool hashtable_chain::del(int key) {
     if (node->key == key) {
         arr[hash] = node->next;
         delete node;
+        count--;
         return true;
     }
 
@@ -106,6 +125,7 @@ inline bool hashtable_chain::del(int key) {
             Node* temp = node->next;
             node->next = temp->next;
             delete temp;
+            count--;
             return true;
         }
         node = node->next;
